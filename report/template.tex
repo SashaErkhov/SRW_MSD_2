@@ -65,7 +65,28 @@
 	d \text{ -- число разрядов,} \\
 	r \text{ -- мощность алфавита.}
 \end{gather}
-Эта формула правильна исключительно для реализации представленной в \cite{mine}.
+Эта формула правильна исключительно для реализации представленной в \cite{mine}. В связи с вышеупомянутой зависимости конкретного количества операций от входных обычно используют так называемую \textit{O} семантику:
+\begin{gather}
+	T(n) = \Theta\bigl(d \cdot (n + r)\bigr).
+\end{gather}
+Можно сказать, что в общем случае интересно не точное количество операций, а тип зависимости, класс функций, с точностью до констант.
+
+Вышеупомянутые зависимости получаются не всегда, иногда функцию $T$ нельзя считать детерминированной, при одних и тех же входных аргументах оной функции получается целое распределение. Например для поразрядной MSD сортировки (доказательство, описание случайной величины и значение констант можно посмотреть в \cite{msd}) имеют место:
+\begin{equation}
+	\mathbb{E}[B_n^\mu] = \dfrac{1}{H}n\log n+O(n); \label{eq:E}
+\end{equation}
+\begin{equation}
+	Var(B_n^\mu) = \sigma^2n\log n+O(n\sqrt{\log n}), \text{ где} \label{eq:Var}
+\end{equation}
+\begin{equation}
+	\sigma^2 = \dfrac{\pi_0p_{00}p_{01}}{H^3}\left(\log(p_{00}/p_{01})+\dfrac{H_1-H_0}{p_{01}+p_{10}}\right)^2 + \dfrac{\pi_1p_{10}p_{11}}{H^3}\left(\log(p_{10}/p_{11})+\dfrac{H_1-H_0}{p_{01}+p_{10}}\right)^2;
+\end{equation}
+\begin{equation}
+	\dfrac{B_n^\mu-\mathbb{E}[B_n^\mu]}{\sqrt{Var(B_n^\mu)}}  \stackrel{d}{\longrightarrow} \mathcal{N}(0,1) \label{eq:distribution}.
+\end{equation}
+Этот тип задач и интересен нам в настоящей работе.
+
+Работа \cite{msd} (также можно привести в пример классические работы Кнута и Кормана) является априорным анализом, а \cite{mine_old} можно назвать апостериорным, разберемся же.
 
 % Шаблон
 \newpage
@@ -179,6 +200,8 @@
 \begin{thebibliography}{1}
 	\bibitem{petrushin} Петрушин В. Н., Ульянов М. В. Информационная чувствительность алгоритмов. -- М.: ФИЗМАТЛИТ. 2010. -- 224 с. -- ISBN 978-5-9221-1264-2.
 	\bibitem{mine} SRW\_MSD\_2 [Электронный ресурс] -- Режим доступа: \href{https://github.com/SashaErkhov/SRW_MSD_2}{https://github.com/SashaErkhov/SRW\_MSD\_2} -- Дата обращения 06.12.2026.
+	\bibitem{msd} A Limit Theorem for Radix Sort and Tries with Markovian Input [Электронный ресурс] -- Режим доступа: \href{https://www.math.uni-frankfurt.de/~neiningr/radix_sort.pdf}{https://www.math.uni-frankfurt.de/~neiningr/radix\_sort.pdf} -- Дата обращения 21.04.2026.
+	\bibitem{mine_old} SRW\_MSD\_1 [Электронный ресурс] -- Режим доступа: \href{https://github.com/SashaErkhov/SRW_MSD_1}{https://github.com/SashaErkhov/SRW\_MSD\_1} -- Дата обращения 07.12.2026.
 \end{thebibliography}
 
 \end{document}
